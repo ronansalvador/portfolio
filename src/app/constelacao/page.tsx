@@ -15,10 +15,10 @@ const Constelacao = () => {
         />
       </div>
       <div className="w-full flex flex-col items-center px-4 gap-4">
-        <Button link="https://mpago.la/32Z1JVP" upperCase>
+        <Button link="https://mpago.li/26pj13r" upperCase>
           Pagamento Constelação
         </Button>
-        <Button link="https://forms.gle/Tm3S5Yi1L4WNHc8MA" upperCase>
+        <Button link="https://forms.gle/b9i67NgEuzi361xD8" upperCase>
           INSCRIÇÃO - CONSTELAÇÃO EM GRUPO
         </Button>
         <Button
