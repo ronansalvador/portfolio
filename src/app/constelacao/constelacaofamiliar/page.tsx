@@ -1,58 +1,44 @@
 import Link from 'next/link'
 import Atendimento from '../components/Atendimento'
-import Title from '../components/Title'
 
-function ConstelacaoFamiliar() {
+export default function ConstelacaoFamiliar() {
   return (
-    <div className="flex flex-col gap-3 container mx-auto text-roxo">
-      <Title>O que é constelação familiar?</Title>
+    <article className="const-article">
+      <header className="const-article-header">
+        <p className="const-article-eyebrow">Conheça a abordagem</p>
+        <h1>O que é constelação familiar?</h1>
+      </header>
       <p>
-        A Constelação Familiar é uma metodologia fenomenológica desenvolvida
-        pelo psicoterapeuta alemão <a href="berthellinger">Bert Hellinger</a>, a
-        partir das observações e entendimentos das{' '}
-        <Link href="./leissistemicas" className="text-magenta underline">
-          {`"ordens"`}
-        </Link>{' '}
-        que atuam nos sistemas familiares. Muitos de nossos aprendizados e
-        comportamentos têm origem de nosso sistema familiar e estão presentes em
-        nosso inconsciente. Cada família é um sistema em que todos os membros
-        estão interligados e se influenciam mutuamente.
+        Constelação familiar é o nome dado a uma abordagem sistêmica associada
+        ao trabalho de Bert Hellinger. Ela propõe observar relações e histórias
+        familiares a partir de uma questão trazida pela pessoa, usando recursos
+        próprios da prática.
       </p>
-
       <p>
-        As Constelações Familiares podem ser utilizadas para liberar tensões,
-        revelar informações ocultadas de nossos sentidos, tornando visíveis as
-        dinâmicas familiares que antes não se podiam ver e que possuem grande
-        influência em nosso destino e nossa forma de ser.
+        Para quem participa, pode ser uma oportunidade de olhar para uma
+        situação sob outra perspectiva. A experiência é subjetiva: não produz
+        diagnóstico, não comprova fatos sobre a história de uma família e não
+        garante mudanças ou resultados específicos.
       </p>
-
+      <h2>Um olhar, não uma explicação definitiva</h2>
       <p>
-        Na visão das Constelações Sistêmicas, muitas destas dinâmicas ou
-        emaranhamentos provocam conflitos emocionais, problemas de
-        relacionamentos, doenças psicossomáticas, medos, baixa autoestima,
-        problemas financeiros, fracassos etc. Ao olhar para uma situação por
-        meio das constelações o consultante ou constelado pode obter uma nova
-        perspectiva sobre seu problema, o que leva a uma compreensão mais
-        profunda, podendo ocasionar mudanças em si mesmo e em seu sistema
-        familiar consequentemente.
+        Termos como pertencimento, ordem e equilíbrio são utilizados como
+        referências dentro de determinadas linhas da abordagem. Eles não devem
+        ser tratados como leis científicas nem como explicações para doenças,
+        dificuldades financeiras ou outros acontecimentos da vida.
       </p>
-
       <p>
-        Por meio de uma constelação, um indivíduo, uma família ou um casal, que
-        sofre problemas de relacionamento, afetivos, comportamentos inadequados,
-        saúde, desafios em seu trabalho ou organização, etc., pode conseguir
-        entender um pouco mais as dinâmicas e implicações desfavoráveis que
-        operam no seu sistema familiar ou organizacional alimentando a
-        problemática e influenciando-o.
+        Se você deseja conhecer melhor a proposta, pode ler também sobre{' '}
+        <Link href="/constelacao/leissistemicas">os conceitos sistêmicos</Link>{' '}
+        ou sobre{' '}
+        <Link href="/constelacao/comofunciona">como iniciar uma conversa</Link>.
       </p>
-
-      <p>
-        Está na hora de você descobrir como constelações podem agregar em sua
-        vida!
-      </p>
+      <aside className="const-article-note">
+        A constelação familiar é uma prática de reflexão. Não substitui
+        atendimento médico ou psicológico e não deve ser usada como diagnóstico
+        ou tratamento de saúde.
+      </aside>
       <Atendimento />
-    </div>
+    </article>
   )
 }
-
-export default ConstelacaoFamiliar

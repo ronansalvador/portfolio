@@ -1,5 +1,12 @@
 import Image from 'next/image'
-import { FaFileAlt } from 'react-icons/fa'
+import Link from 'next/link'
+import {
+  FiArrowDownRight,
+  FiArrowRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+} from 'react-icons/fi'
 
 const stacks = {
   gestao: [
@@ -37,119 +44,141 @@ const stacks = {
 
 export default function Home() {
   return (
-    <div className="h-5/6 w-5/6 flex flex-col lg:flex-row max-sm:h-full max-sm:w-full">
-      <div className="flex items-center justify-center p-8 md:p-4 max-md:p-2">
-        <Image
-          src="/ronan.jpeg"
-          width={300}
-          height={300}
-          alt="Ronan Salvador"
-          className="rounded-full h-62 w-62 max-sm:h-36 max-sm:w-36 md:h-48 md:w-48 lg:h-60 lg:w-60 opacity-0 scale-0 animate-surgir"
-        />
-      </div>
-
-      <div className="bg-white bg-opacity-20 shadow-lg rounded-md flex flex-col flex-1 items-center justify-center p-8 md:p-4 max-sm:p-2">
-        <div className="w-3/4 mx-auto flex flex-col items-center justify-center translate-x-full animate-surgir-direita">
-          <h1 className="text-white font-bold mt-4 text-center text-xl md:text-2xl lg:text-3xl">
-            Coordenador de Projetos de TI | Desenvolvedor Full Stack
+    <div className="portfolio-page">
+      <section className="hero-section" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="status-dot" /> Desenvolvedor de software · São
+            Paulo, Brasil
+          </p>
+          <h1 id="hero-title">
+            Olá, eu sou <span>Ronan Salvador.</span>
           </h1>
-
-          <h2 className="text-white mt-2 text-sm md:text-base lg:text-lg text-center">
-            Transformação Digital • Automação • Inteligência Artificial
-          </h2>
-
-          <p className="text-white text-justify mt-6 text-sm md:text-base lg:text-lg">
-            Profissional de tecnologia com formação em Ciência da Computação e
-            experiência em coordenação de projetos, desenvolvimento Full Stack,
-            automação de processos e transformação digital.
+          <p className="hero-lead">
+            Desenvolvedor Full Stack criando aplicações web, integrações e
+            automações que resolvem problemas reais.
           </p>
-
-          <p className="text-white text-justify mt-4 text-sm md:text-base lg:text-lg">
-            Atuo conectando áreas de negócio e equipes técnicas, conduzindo
-            iniciativas desde o levantamento de requisitos até a entrega das
-            soluções. Possuo experiência na gestão de backlog, roadmap,
-            indicadores, metodologias ágeis e gestão de stakeholders.
+          <p className="hero-description">
+            Uno experiência prática em React, Next.js, TypeScript e Node.js com
+            uma visão de produto construída em parceria com equipes e áreas de
+            negócio.
           </p>
+          <div className="hero-actions">
+            <Link href="/projetos" className="button-primary">
+              Conheça meus projetos <FiArrowRight aria-hidden="true" />
+            </Link>
+            <a
+              href="/RONAN%20FERNANDO%20SALVADOR%20full.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="button-secondary"
+            >
+              <FiDownload aria-hidden="true" /> Currículo
+            </a>
+          </div>
+          <div className="hero-socials" aria-label="Redes profissionais">
+            <a
+              href="https://www.linkedin.com/in/ronansalvador/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FiLinkedin aria-hidden="true" /> LinkedIn
+            </a>
+            <a
+              href="https://github.com/ronansalvador"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FiGithub aria-hidden="true" /> GitHub
+            </a>
+          </div>
+        </div>
 
-          <p className="text-white text-justify mt-4 text-sm md:text-base lg:text-lg">
-            Meu background técnico em React, Next.js, Node.js, TypeScript,
-            Python e integrações de sistemas me permite compreender desafios de
-            engenharia e facilitar a comunicação entre negócio e tecnologia,
-            garantindo maior previsibilidade e qualidade nas entregas.
-          </p>
+        <div className="hero-portrait-wrap">
+          <div className="portrait-accent" aria-hidden="true" />
+          <Image
+            src="/ronan.jpeg"
+            width={440}
+            height={520}
+            alt="Ronan Salvador, desenvolvedor Full Stack"
+            priority
+            className="hero-portrait"
+          />
+          <div className="portrait-caption">
+            <span className="caption-mark">
+              <FiArrowDownRight aria-hidden="true" />
+            </span>
+            <span>
+              Software
+              <br />
+              com propósito.
+            </span>
+          </div>
+        </div>
+      </section>
 
-          <p className="text-white text-justify mt-4 text-sm md:text-base lg:text-lg">
-            Também atuo em iniciativas envolvendo automação de processos,
-            Inteligência Artificial e integração de sistemas, buscando aumento
-            de produtividade, eficiência operacional e geração de valor para as
-            organizações.
+      <section className="content-section" aria-labelledby="expertise-title">
+        <div className="section-heading">
+          <p className="eyebrow">Como posso contribuir</p>
+          <h2 id="expertise-title">Tecnologia com visão de ponta a ponta.</h2>
+          <p>
+            Da compreensão do desafio à entrega de uma solução utilizável,
+            sustentável e alinhada às necessidades do negócio.
           </p>
         </div>
 
-        {/* Gestão */}
-        <div className="w-full mt-8">
-          <h2 className="text-white font-bold text-center text-lg md:text-xl">
-            Gestão & Produto
-          </h2>
-
-          <ul className="flex flex-wrap justify-center mt-3">
-            {stacks.gestao.map((stack) => (
-              <li
-                key={stack}
-                className="bg-verde text-white m-1 rounded p-2 text-xs md:text-sm"
-              >
-                {stack}
-              </li>
-            ))}
-          </ul>
+        <div className="expertise-grid">
+          <article className="expertise-card">
+            <span className="card-index">01 / Engenharia</span>
+            <h3>Desenvolvimento Full Stack</h3>
+            <p>
+              Interfaces responsivas, aplicações web e integrações construídas
+              com atenção à qualidade e à experiência de quem usa.
+            </p>
+            <ul>
+              {stacks.desenvolvimento.slice(0, 6).map((stack) => (
+                <li key={stack}>{stack}</li>
+              ))}
+            </ul>
+          </article>
+          <article className="expertise-card">
+            <span className="card-index">02 / Eficiência</span>
+            <h3>Automação & IA</h3>
+            <p>
+              Fluxos e integrações para reduzir tarefas manuais e explorar o uso
+              prático de inteligência artificial.
+            </p>
+            <ul>
+              {stacks.automacaoIA.map((stack) => (
+                <li key={stack}>{stack}</li>
+              ))}
+            </ul>
+          </article>
+          <article className="expertise-card">
+            <span className="card-index">03 / Colaboração</span>
+            <h3>Produto & projetos</h3>
+            <p>
+              Organização de demandas e colaboração entre negócio e engenharia
+              para manter entregas conectadas aos objetivos.
+            </p>
+            <ul>
+              {stacks.gestao.slice(0, 6).map((stack) => (
+                <li key={stack}>{stack}</li>
+              ))}
+            </ul>
+          </article>
         </div>
+      </section>
 
-        {/* Desenvolvimento */}
-        <div className="w-full mt-6">
-          <h2 className="text-white font-bold text-center text-lg md:text-xl">
-            Desenvolvimento Full Stack
-          </h2>
-
-          <ul className="flex flex-wrap justify-center mt-3">
-            {stacks.desenvolvimento.map((stack) => (
-              <li
-                key={stack}
-                className="bg-verde text-white m-1 rounded p-2 text-xs md:text-sm"
-              >
-                {stack}
-              </li>
-            ))}
-          </ul>
+      <section className="closing-cta" aria-label="Contato">
+        <div>
+          <p className="eyebrow">Vamos construir algo relevante?</p>
+          <h2>Tem um desafio em mente?</h2>
         </div>
-
-        {/* IA */}
-        <div className="w-full mt-6">
-          <h2 className="text-white font-bold text-center text-lg md:text-xl">
-            Automação & Inteligência Artificial
-          </h2>
-
-          <ul className="flex flex-wrap justify-center mt-3">
-            {stacks.automacaoIA.map((stack) => (
-              <li
-                key={stack}
-                className="bg-verde text-white m-1 rounded p-2 text-xs md:text-sm"
-              >
-                {stack}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <a
-          href="/RonanFernandoSalvador.pdf"
-          target="_blank"
-          rel="noreferrer"
-          className="flex gap-2 bg-white hover:scale-110 transition-all text-verde font-bold py-3 px-6 rounded mt-8"
-        >
-          <FaFileAlt className="w-6 h-6" />
-          Visualizar Currículo
-        </a>
-      </div>
+        <Link href="/contato" className="button-light">
+          Entre em contato <FiArrowRight aria-hidden="true" />
+        </Link>
+      </section>
     </div>
   )
 }

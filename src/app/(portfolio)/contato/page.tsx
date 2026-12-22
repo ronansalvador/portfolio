@@ -1,52 +1,76 @@
 import React from 'react'
-import { BsLinkedin, BsGithub } from 'react-icons/bs'
-import { MdEmail } from 'react-icons/md'
-import { FaFileAlt } from 'react-icons/fa'
+import {
+  FiArrowUpRight,
+  FiDownload,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+} from 'react-icons/fi'
 
-function page() {
+function ContactPage() {
   return (
-    <div className="flex flex-col items-center gap-10 ">
-      <h2 className="text-white font-bold mt-4 max-sm:mt-1 text-lg md:text-xl lg:text-2xl">
-        Você pode me encontrar em:
-      </h2>
+    <div className="portfolio-page contact-page">
+      <section className="contact-intro">
+        <p className="eyebrow">Contato</p>
+        <h1>Vamos conversar sobre o próximo desafio.</h1>
+        <p>
+          Estou aberto a conversas sobre desenvolvimento de software, automação
+          e projetos digitais.
+        </p>
+      </section>
 
-      <div className="flex flex-col md:flex-row flex-grow flex-1 justify-center items-center gap-6">
+      <section className="contact-grid" aria-label="Canais de contato">
+        <a className="contact-card" href="mailto:ronansalvador@yahoo.com.br">
+          <span className="contact-icon">
+            <FiMail aria-hidden="true" />
+          </span>
+          <span className="contact-label">E-mail</span>
+          <span className="contact-value">ronansalvador@yahoo.com.br</span>
+          <FiArrowUpRight className="contact-arrow" aria-hidden="true" />
+        </a>
         <a
+          className="contact-card"
+          href="https://www.linkedin.com/in/ronansalvador/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="contact-icon">
+            <FiLinkedin aria-hidden="true" />
+          </span>
+          <span className="contact-label">LinkedIn</span>
+          <span className="contact-value">/in/ronansalvador</span>
+          <FiArrowUpRight className="contact-arrow" aria-hidden="true" />
+        </a>
+        <a
+          className="contact-card"
           href="https://github.com/ronansalvador"
           target="_blank"
-          className="p-4 rounded mt-2 flex flex-col items-center bg-white text-white bg-opacity-50 shadow-lg hover:scale-110 hover:text-verde hover:bg-opacity-100 gap-2"
+          rel="noreferrer"
         >
-          <BsGithub className="w-10 h-10 mr-1" />
-          ronansalvador
+          <span className="contact-icon">
+            <FiGithub aria-hidden="true" />
+          </span>
+          <span className="contact-label">GitHub</span>
+          <span className="contact-value">@ronansalvador</span>
+          <FiArrowUpRight className="contact-arrow" aria-hidden="true" />
         </a>
+      </section>
 
-        <a
-          href="https://github.com/ronansalvador"
-          target="_blank"
-          className="p-4 rounded mt-2 flex flex-col items-center bg-white text-white bg-opacity-50 shadow-lg hover:scale-110 hover:text-verde hover:bg-opacity-100 gap-2"
-        >
-          <BsLinkedin className="w-10 h-10 mr-1" />
-          @ronansalvador
-        </a>
-        <a
-          href="mailto:ronansalvador@yahoo.com.br"
-          target="_blank"
-          className="p-4 rounded mt-2 flex flex-col items-center bg-white text-white bg-opacity-50 shadow-lg hover:scale-110 hover:text-verde hover:bg-opacity-100 gap-2"
-        >
-          <MdEmail className="w-10 h-10 mr-1" />
-          ronansalvador@yahoo.com.br
-        </a>
-      </div>
       <a
-        href="/RonanFernandoSalvador.pdf"
+        href="/RONAN%20FERNANDO%20SALVADOR%20full.pdf"
         target="_blank"
-        className="p-4 rounded mt-2 flex flex-col items-center bg-white text-white bg-opacity-50 shadow-lg hover:scale-110 hover:text-verde hover:bg-opacity-100 gap-2"
+        rel="noreferrer"
+        className="contact-resume"
       >
-        <FaFileAlt className="w-10 h-10 mr-1" />
-        Visualizar CV
+        <span>
+          <FiDownload aria-hidden="true" /> Currículo atualizado
+        </span>
+        <span>
+          Visualizar PDF <FiArrowUpRight aria-hidden="true" />
+        </span>
       </a>
     </div>
   )
 }
 
-export default page
+export default ContactPage

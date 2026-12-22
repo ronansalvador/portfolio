@@ -1,8 +1,9 @@
 import Header from '../components/Header'
 
 export const metadata = {
-  title: 'Ronan Salvador',
-  description: 'Ronan Fernando Salvador',
+  title: 'Ronan Salvador | Desenvolvedor Full Stack',
+  description:
+    'Portfólio de Ronan Salvador: desenvolvimento Full Stack, aplicações web, integrações e automação de processos.',
   icons: {
     icon: '/R.ico',
   },
@@ -14,13 +15,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <>
+    <div className="portfolio-shell">
       <Header />
-      <main
-        className={`flex bg-gradient-to-r from-dark-blue via-verde to-blue h-full flex-col items-center justify-center flex-grow bg-opacity-10`}
-      >
-        {children}
-      </main>
-    </>
+      <main className="portfolio-main">{children}</main>
+    </div>
   )
 }

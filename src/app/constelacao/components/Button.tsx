@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { ReactNode } from 'react'
 
 interface ButtonProps {
@@ -22,11 +21,13 @@ export default function Button({
   }
 
   return (
-    <Link
+    <a
       href={link}
-      className={`bg-magenta rounded-lg px-4 py-2.5 text-white w-full flex items-center justify-center hover:bg-roxo text-center text-lg ${className}`}
+      target="_blank"
+      rel="noreferrer"
+      className={`const-button const-button-primary ${upperCase ? 'const-button-uppercase' : ''} ${className ?? ''}`}
     >
       {renderChildren(children)}
-    </Link>
+    </a>
   )
 }

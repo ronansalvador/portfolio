@@ -1,62 +1,59 @@
 'use client'
 import { useState } from 'react'
-import { Dialog, Popover } from '@headlessui/react'
+import { Dialog } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import { BsLinkedin, BsGithub } from 'react-icons/bs'
+import Link from 'next/link'
+import { FiGithub, FiLinkedin } from 'react-icons/fi'
+import ThemeToggle from './ThemeToggle'
 
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
-    <header className="bg-white">
-      <nav
-        className="mx-auto flex max-w-7xl items-center justify-between p-6"
-        aria-label="Global"
-      >
-        <div className="flex lg:flex-1 text-verde">
-          <a
-            href="/"
-            className="font-semibold p-2 rounded-lg hover:bg-verde hover:text-white"
-          >
-            <span className="font-sans">Ronan Salvador</span>
-          </a>
-        </div>
+    <header className="site-header">
+      <nav className="site-nav" aria-label="Navegação principal">
+        <Link
+          href="/"
+          className="brand-lockup"
+          aria-label="Ronan Salvador, página inicial"
+        >
+          <span className="brand-mark">RS</span>
+          <span>
+            Ronan Salvador<span className="brand-dot">.</span>
+          </span>
+        </Link>
 
-        <div className="flex lg:hidden">
+        <div className="mobile-menu-trigger">
           <button
             type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-verde"
+            className="menu-button"
             onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menu principal"
           >
-            <span className="sr-only">Open main menu</span>
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
-        <Popover.Group className="hidden lg:flex lg:gap-x-12">
+        <div className="desktop-nav">
+          <Link href="/">Sobre</Link>
+          <Link href="/projetos">Projetos</Link>
+          <Link href="/contato">Contato</Link>
+        </div>
+        <ThemeToggle />
+        <div className="header-socials">
           <a
-            href="/"
-            className="text-sm font-semibold leading-6 text-verde p-2 rounded-lg hover:bg-verde hover:text-white"
+            href="https://www.linkedin.com/in/ronansalvador/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn de Ronan Salvador"
           >
-            Sobre
+            <FiLinkedin aria-hidden="true" />
           </a>
           <a
-            href="/projetos"
-            className="text-sm font-semibold leading-6 text-verde p-2 rounded-lg hover:bg-verde hover:text-white"
+            href="https://github.com/ronansalvador"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub de Ronan Salvador"
           >
-            Projetos
-          </a>
-          <a
-            href="/contato"
-            className="text-sm font-semibold leading-6 text-verde p-2 rounded-lg hover:bg-verde hover:text-white"
-          >
-            Contato
-          </a>
-        </Popover.Group>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <a href="https://www.linkedin.com/in/ronansalvador/">
-            <BsLinkedin className="w-8 h-8 mr-6 hover:scale-150 text-verde" />
-          </a>
-          <a href="https://github.com/ronansalvador">
-            <BsGithub className="w-8 h-8 hover:scale-150 text-verde" />
+            <FiGithub aria-hidden="true" />
           </a>
         </div>
       </nav>
@@ -66,49 +63,67 @@ function Header() {
         open={mobileMenuOpen}
         onClose={setMobileMenuOpen}
       >
-        <div className="fixed inset-0 z-10" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-          <div className="flex items-center justify-end text-verde font-bold">
+        <div className="mobile-menu-backdrop" aria-hidden="true" />
+        <Dialog.Panel className="mobile-menu-panel">
+          <div className="mobile-menu-top">
+            <span className="brand-lockup">
+              <span className="brand-mark">RS</span>
+              <span>
+                Ronan Salvador<span className="brand-dot">.</span>
+                <small className="mobile-menu-caption">NAVEGAÇÃO</small>
+              </span>
+            </span>
             <button
               type="button"
-              className="-m-2.5 rounded-md p-2.5 text-verde"
+              className="menu-button"
               onClick={() => setMobileMenuOpen(false)}
+              aria-label="Fechar menu principal"
             >
-              <span className="sr-only">Close menu</span>
               <XMarkIcon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="mt-6 flow-root">
-            <div className="-my-6 divide-y divide-gray-500/10">
-              <div className="space-y-2 py-6">
-                <a
-                  href="/"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-verde hover:bg-verde hover:text-white"
-                >
-                  Sobre
-                </a>
-                <a
-                  href="/projetos"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-verde hover:bg-verde hover:text-white"
-                >
-                  Projetos
-                </a>
-                <a
-                  href="/contato"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-verde hover:bg-verde hover:text-white"
-                >
-                  Contato
-                </a>
-              </div>
-              <div className="py-6 text-verde flex">
-                <a href="https://www.linkedin.com/in/ronansalvador/">
-                  <BsLinkedin className="w-8 h-8 mr-6 text-verde" />
-                </a>
-                <a href="https://github.com/ronansalvador">
-                  <BsGithub className="w-8 h-8 text-verde" />
-                </a>
-              </div>
-            </div>
+          <nav className="mobile-nav-links" aria-label="Páginas do portfólio">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+              <span className="mobile-nav-number">01</span>
+              <span>
+                Sobre<small>Conheça meu perfil</small>
+              </span>
+            </Link>
+            <Link href="/projetos" onClick={() => setMobileMenuOpen(false)}>
+              <span className="mobile-nav-number">02</span>
+              <span>
+                Projetos<small>Trabalhos selecionados</small>
+              </span>
+            </Link>
+            <Link href="/contato" onClick={() => setMobileMenuOpen(false)}>
+              <span className="mobile-nav-number">03</span>
+              <span>
+                Contato<small>Vamos conversar</small>
+              </span>
+            </Link>
+          </nav>
+          <Link
+            href="/contato"
+            className="mobile-menu-cta"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Entre em contato <span aria-hidden="true">↗</span>
+          </Link>
+          <div className="mobile-nav-socials">
+            <a
+              href="https://www.linkedin.com/in/ronansalvador/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FiLinkedin aria-hidden="true" /> LinkedIn
+            </a>
+            <a
+              href="https://github.com/ronansalvador"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FiGithub aria-hidden="true" /> GitHub
+            </a>
           </div>
         </Dialog.Panel>
       </Dialog>

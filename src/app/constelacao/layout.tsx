@@ -1,19 +1,19 @@
 import HeaderConstelacao from './components/HeaderConstelacao'
+import './constelacao.css'
 
 export const metadata = {
-  title: 'Ronan Salvador',
-  description: 'Constelação Familiar',
+  title: 'Constelação Familiar | Ronan Salvador',
+  description:
+    'Conheça a proposta de constelação familiar de Ronan Salvador, os formatos de atendimento e como conversar antes de decidir.',
   authors: [{ name: 'Ronan Salvador', url: 'https://ronansalvador.com.br' }],
   keywords: [
     'constelação',
     'constelacao',
     'constelacao familiar',
     'constelação familiar',
-    'leis sistemicas',
-    'bert heliinger',
-    'ordens sistemicas',
-    'leis do amor',
-    'ordens do amor',
+    'atendimento individual',
+    'constelação on-line',
+    'constelação em grupo',
   ],
   icons: {
     icon: '/favicon.ico',
@@ -26,13 +26,18 @@ export default function ConstelacaoLayout({
   children: React.ReactNode
 }>) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="constelacao-shell">
       <HeaderConstelacao />
-      <main className="flex-grow flex flex-col items-center text-2xl text-justify">
-        {children}
-      </main>
-      <footer className="flex items-center justify-center mt-6 p-3 text-magenta bg-fuchsia-100">
-        &copy; {new Date().getFullYear()} - Ronan Salvador
+      <main className="constelacao-main">{children}</main>
+      <footer className="const-footer">
+        <a href="/constelacao" className="const-footer-brand">
+          Ronan Salvador<span>.</span>
+        </a>
+        <p>
+          Constelação familiar · Uma prática de reflexão, sem promessas de
+          resultado.
+        </p>
+        <span>&copy; {new Date().getFullYear()} Ronan Salvador</span>
       </footer>
     </div>
   )

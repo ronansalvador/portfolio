@@ -1,76 +1,67 @@
 'use client'
 import { useState } from 'react'
-import { Dialog, Popover } from '@headlessui/react'
+import { Dialog } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import { BsInstagram, BsWhatsapp } from 'react-icons/bs'
+import { BsInstagram } from 'react-icons/bs'
+import { FiMessageCircle } from 'react-icons/fi'
 import Link from 'next/link'
 import Image from 'next/image'
 
 function HeaderConstelacao() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
-    <header className="bg-roxo">
-      <nav
-        className="mx-auto flex items-center lg:justify-evenly p-6 justify-between"
-        aria-label="Global"
-      >
+    <header className="const-header">
+      <nav className="const-nav" aria-label="Navegação principal">
         <Link
           href="/constelacao"
-          className="font-semibold p-2 rounded-lg flex text-white items-center gap-2"
+          className="const-brand"
+          aria-label="Ronan Salvador, início"
         >
           <Image
             src="/logo.png"
-            alt="logo"
-            className="logo hidden md:block"
-            width={300}
-            height={300}
+            alt=""
+            className="const-brand-image"
+            width={72}
+            height={72}
           />
-          <span className="font-sans">Ronan Salvador</span>
+          <span>
+            Ronan Salvador<small>CONSTELAÇÃO FAMILIAR</small>
+          </span>
         </Link>
-        {/* </div> */}
-        <div className="flex lg:hidden">
+        <div className="const-mobile-trigger">
           <button
             type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-white"
+            className="const-menu-button"
             onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menu"
           >
-            <span className="sr-only">Open main menu</span>
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
-        <Popover.Group className="hidden lg:flex flex-grow justify-evenly max-w-3xl">
-          <Link
-            href="/constelacao/constelacaofamiliar"
-            className="text-sm font-semibold leading-6 text-white p-2 rounded-lg hover:bg-white hover:text-fuxia"
+        <div className="const-desktop-links">
+          <Link href="/constelacao#abordagem">A abordagem</Link>
+          <Link href="/constelacao#como-funciona">Como funciona</Link>
+          <Link href="/constelacao#atendimentos">Atendimentos</Link>
+          <Link href="/constelacao#sobre">Sobre</Link>
+          <Link href="/constelacao#duvidas">Dúvidas</Link>
+        </div>
+        <div className="const-nav-actions">
+          <a
+            className="const-nav-cta"
+            href="https://wa.me/5511994963639?text=Ol%C3%A1%2C%20Ronan!%20Gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos%20de%20constela%C3%A7%C3%A3o%20familiar."
+            target="_blank"
+            rel="noreferrer"
           >
-            O que é Constalação Familiar ?
-          </Link>
-
-          <Link
-            href="/constelacao/comofunciona"
-            className="text-sm font-semibold leading-6 text-white p-2 rounded-lg hover:bg-white hover:text-fuxia"
-          >
-            Como Funciona
-          </Link>
-          <Link
-            href="/constelacao/leissistemicas"
-            className="text-sm font-semibold leading-6 text-white p-2 rounded-lg hover:bg-white hover:text-fuxia"
-          >
-            Leis Sistemicas
-          </Link>
-          <Link
-            href="/constelacao/berthellinger"
-            className="text-sm font-semibold leading-6 text-white p-2 rounded-lg hover:bg-white hover:text-fuxia"
-          >
-            Bert Hellinger
-          </Link>
-        </Popover.Group>
-        <div className="hidden lg:flex lg:justify-end">
-          <a href="https://www.instagram.com/ronansalvador/">
-            <BsInstagram className="w-8 h-8 mr-6  text-white rounded-lg hover:bg-white hover:text-fuxia" />
+            <FiMessageCircle aria-hidden="true" /> Fale comigo
           </a>
-          <a href="https://api.whatsapp.com/send?phone=5511994963639&text=Ol%C3%A1%20Ronan....">
-            <BsWhatsapp className="w-8 h-8 mr-6  text-white rounded-lg hover:bg-white hover:text-fuxia" />
+          <a
+            className="const-instagram-link"
+            href="https://www.instagram.com/ronansalvador/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram de Ronan Salvador"
+          >
+            <BsInstagram aria-hidden="true" />
           </a>
         </div>
       </nav>
@@ -80,57 +71,88 @@ function HeaderConstelacao() {
         open={mobileMenuOpen}
         onClose={setMobileMenuOpen}
       >
-        <div className="fixed inset-0 z-10" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-roxo px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-          <div className="flex items-center justify-end text-fuxia font-bold">
+        <div className="const-mobile-backdrop" aria-hidden="true" />
+        <Dialog.Panel className="const-mobile-panel">
+          <div className="const-mobile-top">
+            <span className="const-mobile-brand-lockup">
+              <span className="const-mobile-monogram">RS</span>
+              <span className="const-mobile-brand">
+                Ronan Salvador
+                <small>CONSTELAÇÃO FAMILIAR</small>
+              </span>
+            </span>
             <button
               type="button"
-              className="-m-2.5 rounded-md p-2.5 text-white"
+              className="const-menu-button"
               onClick={() => setMobileMenuOpen(false)}
+              aria-label="Fechar menu"
             >
-              <span className="sr-only">Close menu</span>
               <XMarkIcon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="mt-6 flow-root">
-            <div className="-my-6 divide-y divide-gray-500/10">
-              <div className="space-y-2 py-6">
-                <a
-                  href="/constelacao/constelacaofamiliar"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white hover:text-fuxia"
-                >
-                  O que é Constalação Familiar ?
-                </a>
-                <a
-                  href="/constelacao/comofunciona"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white hover:text-fuxia"
-                >
-                  Como Funciona
-                </a>
-                <a
-                  href="/constelacao/leissistemicas"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white hover:text-fuxia"
-                >
-                  Leis Sistemicas
-                </a>
-
-                <a
-                  href="/constelacao/berthellinger"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-white hover:bg-white hover:text-fuxia"
-                >
-                  Bert Hellinger
-                </a>
-              </div>
-              <div className="py-6 text-fuxia flex">
-                <a href="https://www.instagram.com/ronansalvador/">
-                  <BsInstagram className="w-8 h-8 mr-6 text-white hover:text-fuxia" />
-                </a>
-                <a href="https://api.whatsapp.com/send?phone=5511994963639&text=Ol%C3%A1%20Ronan....">
-                  <BsWhatsapp className="w-8 h-8 mr-6 text-white hover:text-fuxia" />
-                </a>
-              </div>
-            </div>
-          </div>
+          <nav className="const-mobile-links" aria-label="Seções do site">
+            <Link
+              href="/constelacao#abordagem"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span className="const-mobile-number">01</span>
+              <span>
+                A abordagem<small>Conheça a proposta</small>
+              </span>
+            </Link>
+            <Link
+              href="/constelacao#como-funciona"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span className="const-mobile-number">02</span>
+              <span>
+                Como funciona<small>O primeiro passo</small>
+              </span>
+            </Link>
+            <Link
+              href="/constelacao#atendimentos"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span className="const-mobile-number">03</span>
+              <span>
+                Atendimentos<small>Individual, on-line e grupo</small>
+              </span>
+            </Link>
+            <Link
+              href="/constelacao#sobre"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span className="const-mobile-number">04</span>
+              <span>
+                Quem conduz<small>Sobre Ronan</small>
+              </span>
+            </Link>
+            <Link
+              href="/constelacao#duvidas"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <span className="const-mobile-number">05</span>
+              <span>
+                Dúvidas<small>Perguntas frequentes</small>
+              </span>
+            </Link>
+          </nav>
+          <a
+            className="const-nav-cta const-mobile-cta"
+            href="https://wa.me/5511994963639?text=Ol%C3%A1%2C%20Ronan!%20Gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos%20de%20constela%C3%A7%C3%A3o%20familiar."
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FiMessageCircle aria-hidden="true" /> Conversar pelo WhatsApp
+          </a>
+          <a
+            className="const-mobile-social"
+            href="https://www.instagram.com/ronansalvador/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <BsInstagram aria-hidden="true" /> Acompanhe no Instagram
+          </a>
         </Dialog.Panel>
       </Dialog>
     </header>

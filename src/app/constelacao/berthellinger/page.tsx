@@ -1,43 +1,46 @@
-import Title from '../components/Title'
-import Atendimento from '../components/Atendimento'
 import Image from 'next/image'
+import Atendimento from '../components/Atendimento'
 
 export default function BertHellinger() {
   return (
-    <div className="flex flex-col gap-6 container mx-auto text-roxo">
-      <Title>Bert Hellinger</Title>
-      <div className="flex gap-6 items-center flex-col lg:flex-row">
-        <Image
-          src="/berthellinger.jpg"
-          alt="bert hellinher"
-          className="rounded-full"
-          width={300}
-          height={300}
-        />
-        <div className="flex flex-grow flex-col gap-4">
-          <p>
-            Nascido na Alemanha em 1925, entrou para seminário aos 10 anos, aos
-            17 alistou-se no exército alemão para servir na Segunda Guerra
-            Mundial como soldado, mas como não se sintonizou com a Juventude
-            Hitlerista, foi mal visto pelo regime nazista por não integrar no
-            ideal. Foi prisioneiro de guerra por 1 ano e meio onde conseguiu
-            escapar e voltar para casa. Com o fim da guerra, Bert Hellinger
-            retomou seus estudos de teologia e filosofia, tornou-se padre e
-            viveu aproximadamente 2 décadas na África do Sul, especialmente com
-            a comunidade Zulu. Estudou diversas técnicas e teorias como PNL,
-            Hipnose, Gestalt, Terapia Transacional entre outras.
-          </p>
-
-          <p>
-            Com sua experiência e com base na análise comportamental do convívio
-            em grupo, Bert Hellinger nos traz{' '}
-            <a href="leissistemicas">3 leis</a> ou ordens que regem os sistemas
-            e as Constelação Familiares.
-          </p>
-        </div>
-      </div>
-
+    <article className="const-article">
+      <header className="const-article-header">
+        <p className="const-article-eyebrow">Contexto histórico</p>
+        <h1>Bert Hellinger e a origem da abordagem</h1>
+      </header>
+      <Image
+        src="/berthellinger.jpg"
+        alt="Retrato de Bert Hellinger"
+        className="const-article-portrait"
+        width={300}
+        height={300}
+      />
+      <p>
+        Bert Hellinger (1925–2019) foi um autor alemão associado à popularização
+        das constelações familiares. Sua trajetória e suas ideias influenciaram
+        diferentes práticas sistêmicas, que foram reinterpretadas por
+        profissionais ao longo do tempo.
+      </p>
+      <p>
+        As propostas atribuídas a Hellinger são referências de uma abordagem
+        específica. Elas não representam consenso científico e devem ser
+        apresentadas como um referencial de reflexão, não como fatos comprovados
+        sobre famílias ou como tratamento de saúde.
+      </p>
+      <p>
+        Para entender como esses conceitos são apresentados neste espaço, leia
+        sobre{' '}
+        <a href="/constelacao/leissistemicas">
+          pertencimento, ordem e equilíbrio
+        </a>
+        .
+      </p>
+      <aside className="const-article-note">
+        Conhecer a origem de uma abordagem não significa que todas as suas
+        interpretações sejam adequadas para todas as pessoas. Pergunte, avalie e
+        escolha com autonomia.
+      </aside>
       <Atendimento />
-    </div>
+    </article>
   )
 }
