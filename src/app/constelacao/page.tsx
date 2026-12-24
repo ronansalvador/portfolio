@@ -320,7 +320,19 @@ export default function Constelacao() {
 
       <section className="const-final-cta" id="contato">
         <div className="const-final-ornament" aria-hidden="true">
-          ✳
+          <svg viewBox="0 0 320 320" focusable="false">
+            <g
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="18"
+              strokeLinecap="round"
+            >
+              <line x1="160" y1="28" x2="160" y2="292" />
+              <line x1="28" y1="160" x2="292" y2="160" />
+              <line x1="67" y1="67" x2="253" y2="253" />
+              <line x1="253" y1="67" x2="67" y2="253" />
+            </g>
+          </svg>
         </div>
         <p className="const-eyebrow">Um próximo passo, no seu tempo</p>
         <h2>Quer saber se essa proposta faz sentido para você?</h2>
